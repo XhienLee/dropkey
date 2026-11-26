@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Dropkey: a private drop box</title>
+    <meta name="theme-color" content="#E6F0FF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12141C" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Let anyone leave you a file that only you can open.">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="family/family.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+    <a href="./" class="brand">Dropkey</a>
+</header>
+<main class="page">
+    <section id="view-me" class="stack">
+        <div>
+            <h1>A private drop box</h1>
+            <p class="lead">Share a drop link. Anyone can leave you a file through it, and only your 12 secret words can open what they leave. Files are locked in their browser first.</p>
+        </div>
+        <div class="card">
+            <p class="alert" id="me-alert" role="alert" hidden></p>
+            <label class="label" for="words">Your 12 secret words</label>
+            <textarea class="field mono pubkey-field" id="words" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="word word word …"></textarea>
+            <p class="hint">Use the words from Sealkey's "My key", or <button type="button" class="btn-plain" id="make">make new ones</button>.</p>
+            <div id="made" hidden>
+                <ol class="key" id="made-words" aria-label="Your new 12 words"></ol>
+                <p class="warn"><strong>Write these 12 words down.</strong> They are the only way to open your files, and they are not saved anywhere.</p>
+            </div>
+            <button type="button" class="btn btn-main btn-wide" id="open">Show my drop link and inbox</button>
+        </div>
+        <div class="card" id="mine" hidden>
+            <h2>Your drop link</h2>
+            <p class="lead">Share this link anywhere. It is safe to post publicly.</p>
+            <textarea class="field mono linkbox" id="link" rows="3" readonly aria-label="Your drop link"></textarea>
+            <div class="copy-row"><button type="button" class="btn btn-line btn-small" id="copy-link">Copy link</button></div>
+            <p class="label">Your 6-word fingerprint</p>
+            <ol class="key key-small" id="fp" aria-label="Your 6-word fingerprint"></ol>
+            <p class="note">Tell people these words in person or by call, so they know the link is really yours.</p>
+        </div>
+        <div class="card" id="inbox" hidden>
+            <h2>Your inbox</h2>
+            <p class="alert" id="inbox-alert" role="alert" hidden></p>
+            <p class="status" id="inbox-status"></p>
+            <ul class="list" id="items"></ul>
+            <button type="button" class="btn btn-line btn-small" id="refresh">Refresh</button>
+            <p class="note">Files are kept for 7 days, then deleted. Anyone with your link can see how many files are waiting and their sizes, but not what is inside.</p>
+        </div>
+    </section>
+
+    <section id="view-drop" class="stack" hidden>
+        <div>
+            <h1>Leave a file</h1>
+            <p class="lead">Your browser locks the file for the owner of this drop box. Only they can open it.</p>
+        </div>
+        <div class="card">
+            <p class="alert" id="drop-alert" role="alert" hidden></p>
+            <p class="label">This drop box belongs to</p>
+            <ol class="key key-small" id="to-fp" aria-label="The owner's 6-word fingerprint"></ol>
+            <p class="note">If you can, check these 6 words with the owner by call or in person.</p>
+            <p class="label">Your file (up to 25 MB)</p>
+            <div class="pick">
+                <button type="button" class="btn btn-line btn-small" id="pick">Choose file</button>
+                <span class="small" id="pick-name"></span>
+                <input class="sr-only" type="file" id="file" tabindex="-1" aria-label="Choose the file to leave">
+            </div>
+            <button type="button" class="btn btn-main btn-wide" id="send">Lock it and send</button>
+            <p class="alert alert-ok" id="sent" role="status" hidden></p>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="footer-in">
+        <span>Made by Ninth Life Labs</span>
+        <span><a href="https://github.com/XhienLee/dropkey" rel="noreferrer">Source code</a></span>
+    </div>
+</footer>
+</body>
+</html>
